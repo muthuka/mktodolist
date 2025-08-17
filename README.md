@@ -4,7 +4,7 @@ A simple and elegant todo list application built with Node.js backend, React fro
 
 ## Features
 
-- ✨ Modern Material UI design
+- 🍊 Beautiful orange-themed Material UI design
 - 📝 Create, read, update, and delete todos
 - ✅ Mark todos as complete/incomplete
 - 🗄️ PostgreSQL database for data persistence

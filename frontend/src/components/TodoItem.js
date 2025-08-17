@@ -54,9 +54,11 @@ const TodoItem = ({ todo, onToggle, onEdit, onDelete }) => {
         mb: 2,
         opacity: todo.completed ? 0.7 : 1,
         transition: 'all 0.3s ease',
+        border: '1px solid #ffe0b2',
         '&:hover': {
           transform: 'translateY(-2px)',
-          boxShadow: 3,
+          boxShadow: '0 4px 8px rgba(255, 152, 0, 0.2)',
+          border: '1px solid #ffb74d',
         }
       }}
     >

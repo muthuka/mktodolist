@@ -135,21 +135,21 @@ function App() {
   return (
     <LocalizationProvider dateAdapter={AdapterDateFns}>
       <Box sx={{ flexGrow: 1 }}>
-        <AppBar position="static" elevation={0}>
+        <AppBar position="static" elevation={2}>
           <Toolbar>
-            <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
-              MK To do
+            <Typography variant="h6" component="div" sx={{ flexGrow: 1, fontWeight: 'bold' }}>
+              🍊 MK To do
             </Typography>
           </Toolbar>
         </AppBar>
 
         <Container maxWidth="md" sx={{ py: 4 }}>
           <Box sx={{ mb: 4 }}>
-            <Typography variant="h4" component="h1" gutterBottom>
-              My Todo List
+            <Typography variant="h4" component="h1" gutterBottom sx={{ color: 'primary.main', fontWeight: 'bold' }}>
+              🍊 My Todo List
             </Typography>
             <Typography variant="body1" color="text.secondary">
-              Organize your tasks and stay productive
+              Organize your tasks and stay productive with our orange-themed interface
             </Typography>
           </Box>
 
