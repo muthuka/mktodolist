@@ -20,11 +20,11 @@ const TodoItem = ({ todo, onToggle, onEdit, onDelete }) => {
   const getPriorityColor = (priority) => {
     switch (priority) {
       case 'high':
-        return 'error';
+        return 'error'; // Keep red for high priority
       case 'medium':
-        return 'warning';
+        return 'primary'; // Use orange for medium priority
       case 'low':
-        return 'success';
+        return 'secondary'; // Use deep orange for low priority
       default:
         return 'default';
     }

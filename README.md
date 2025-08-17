@@ -9,7 +9,8 @@ A simple and elegant todo list application built with Node.js backend, React fro
 - ✅ Mark todos as complete/incomplete
 - 🗄️ PostgreSQL database for data persistence
 - 🔄 Real-time updates
-- 📱 Responsive design
+- �� Responsive design
+- 🐳 Docker support for easy deployment
 
 ## Tech Stack
 
@@ -27,49 +28,103 @@ A simple and elegant todo list application built with Node.js backend, React fro
 
 ## Prerequisites
 
-- Node.js (v14 or higher)
-- PostgreSQL database
-- npm or yarn
+- Docker and Docker Compose
+- Node.js (v14 or higher) - for local development
+- PostgreSQL database - for local development
 
-## Installation
+## Quick Start with Docker
 
-1. **Clone the repository**
-   ```bash
-   git clone <repository-url>
-   cd mk-todo
-   ```
-
-2. **Install dependencies**
-   ```bash
-   npm run install-all
-   ```
-
-3. **Set up PostgreSQL database**
-   - Create a new PostgreSQL database
-   - Update the database configuration in `backend/config/database.js`
-
-4. **Set up environment variables**
-   - Copy `.env.example` to `.env` in the backend directory
-   - Update the database connection details
-
-5. **Run database migrations**
-   ```bash
-   cd backend
-   npm run migrate
-   ```
-
-## Running the Application
-
-### Development Mode
+### 1. Clone the repository
 ```bash
-npm run dev
+git clone <repository-url>
+cd mk-todo
 ```
-This will start both the backend server (port 5000) and frontend development server (port 3000).
 
-### Production Mode
+### 2. Start the application
 ```bash
-npm run build
-npm start
+# Build and start all services
+make build
+make up
+
+# Or use docker-compose directly
+docker-compose up -d
+```
+
+### 3. Access the application
+- Frontend: http://localhost:3000
+- Backend API: http://localhost:5000
+- Database: localhost:5433
+
+## Docker Commands
+
+### Using Makefile (Recommended)
+```bash
+# Show all available commands
+make help
+
+# Start development environment
+make dev
+
+# Start production environment
+make prod
+
+# View logs
+make logs
+
+# Stop all services
+make down
+
+# Clean everything
+make clean
+```
+
+### Using Docker Compose directly
+```bash
+# Start all services
+docker-compose up -d
+
+# Start with development overrides
+docker-compose -f docker-compose.yml -f docker-compose.override.yml up -d
+
+# View logs
+docker-compose logs -f
+
+# Stop services
+docker-compose down
+
+# Rebuild images
+docker-compose build --no-cache
+```
+
+## Local Development Setup
+
+### 1. Install dependencies
+```bash
+npm run install-all
+```
+
+### 2. Set up PostgreSQL database
+- Create a new PostgreSQL database
+- Update the database configuration in `backend/config/database.js`
+
+### 3. Set up environment variables
+- Copy `backend/env.example` to `backend/.env`
+- Update the database connection details
+
+### 4. Run database migrations
+```bash
+cd backend
+npm run migrate
+```
+
+### 5. Start the application
+```bash
+# Development mode (both backend and frontend)
+npm run dev
+
+# Or start individually
+npm run server  # Backend on port 5000
+npm run client  # Frontend on port 3000
 ```
 
 ## API Endpoints
@@ -78,16 +133,99 @@ npm start
 - `POST /api/todos` - Create a new todo
 - `PUT /api/todos/:id` - Update a todo
 - `DELETE /api/todos/:id` - Delete a todo
+- `PATCH /api/todos/:id/toggle` - Toggle todo completion
 
 ## Project Structure
 
 ```
 mk-todo/
-├── backend/          # Node.js/Express backend
-├── frontend/         # React frontend
-├── package.json      # Root package.json
-└── README.md         # This file
+├── backend/              # Node.js/Express backend
+│   ├── config/          # Database configuration
+│   ├── controllers/     # API controllers
+│   ├── models/          # Sequelize models
+│   ├── routes/          # API routes
+│   └── server.js        # Main server file
+├── frontend/            # React frontend
+│   ├── public/          # Static files
+│   ├── src/             # React source code
+│   │   ├── components/  # React components
+│   │   └── services/    # API services
+│   └── package.json
+├── docker-compose.yml   # Docker orchestration
+├── Dockerfile*          # Docker configurations
+├── Makefile            # Convenient commands
+└── README.md
 ```
+
+## Environment Variables
+
+### Backend (.env)
+```env
+DB_HOST=localhost
+DB_PORT=5433
+DB_NAME=mk_todo_db
+DB_USER=postgres
+DB_PASSWORD=your_password
+PORT=5000
+NODE_ENV=development
+```
+
+### Frontend (.env)
+```env
+REACT_APP_API_URL=http://localhost:5000/api
+```
+
+## Database Management
+
+### Backup database
+```bash
+make backup-db
+```
+
+### Restore database
+```bash
+make restore-db file=backup_file.sql
+```
+
+### Connect to database
+```bash
+docker-compose exec postgres psql -U postgres -d mk_todo_db
+# Or connect from host: psql -h localhost -p 5433 -U postgres -d mk_todo_db
+```
+
+## Troubleshooting
+
+### Common Issues
+
+1. **Port already in use**
+   ```bash
+   # Check what's using the port
+   lsof -i :5000
+   lsof -i :3000
+   
+   # Kill the process or change ports in docker-compose.yml
+   ```
+
+2. **Database connection issues**
+   ```bash
+   # Check if database is running
+   docker-compose ps
+   
+   # Check database logs
+   make db-logs
+   ```
+
+3. **Build issues**
+   ```bash
+   # Clean and rebuild
+   make clean
+   make build
+   ```
+
+### Health Checks
+- Backend: http://localhost:5000/health
+- Frontend: http://localhost:3000
+- Database: `docker-compose exec postgres pg_isready -U postgres`
 
 ## Contributing
 
